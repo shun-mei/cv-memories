@@ -1,0 +1,201 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: system-ui, sans-serif;
+  overflow: hidden;
+}
+
+/* Slider container */
+.slider {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+}
+
+.slide {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 1s ease;
+}
+
+.slide.active {
+  opacity: 1;
+  z-index: 1;
+}
+
+/* Blurred background */
+.slide::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: inherit;
+  background-size: cover;
+  background-position: center;
+  filter: blur(30px) brightness(0.6);
+  transform: scale(1.2);
+}
+
+/* Actual image (never cropped) */
+.slide::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: inherit;
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: contain; /* 👈 KEY FIX */
+}
+
+/* Text content */
+.overlay {
+  position: absolute;
+  left: 6%;
+  bottom: 18%;
+  color: #fff;
+ 
+
+  max-width: 680px;      /* 👈 prevents overflow */
+  padding-right: 24px;  /* 👈 safety padding */
+
+  z-index: 3;
+}
+
+.overlay h1 {
+  font-size: clamp(1.5rem, 3vw, 3.2rem);
+  line-height: 1.2;
+  margin-bottom: 12px;
+  /* word-wrap: break-word; */
+   white-space: nowrap;      /* ✅ force single line */
+  overflow: hidden;         /* safety */
+  text-overflow: ellipsis;  /* optional fallback */
+
+  font-weight: 700;
+
+  
+}
+
+.overlay p {
+  font-size: clamp(1rem, 2.5vw, 1.2rem);
+  line-height: 1.6;
+  word-wrap: break-word;
+}
+
+
+.overlay::before {
+  content: "";
+  position: absolute;
+  inset: -20px;
+  background: linear-gradient(
+    to right,
+    rgba(0,0,0,0.65),
+    rgba(0,0,0,0)
+  );
+  z-index: -1;
+  border-radius: 16px;
+}
+
+/* Navigation buttons */
+.nav {
+  position: absolute;
+  top: 45%;
+  transform: translateY(-50%);
+  background: rgba(255,255,255,0.25);
+  border: none;
+  color: #fff;
+  font-size: 24px;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  cursor: pointer;
+  z-index: 5;
+  transition: background 0.3s;
+}
+
+.nav:hover {
+  background: rgba(255,255,255,0.45);
+}
+
+.prev {
+  left: 30px;
+}
+
+.next {
+  right: 30px;
+}
+
+
+
+
+/* See more button */
+.see-more {
+  margin-top: 15px;
+  padding: 10px 22px;
+  border: none;
+  border-radius: 20px;
+  background: rgba(255,255,255,0.85);
+  cursor: pointer;
+  font-weight: 600;
+  transition: 0.3s;
+}
+
+.see-more:hover {
+  background: #fff;
+  transform: scale(1.05);
+}
+
+/* Modal background */
+.modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.65);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  z-index: 999;
+}
+
+/* Modal box */
+.modal-content {
+  background: #fff;
+  padding: 30px;
+  border-radius: 16px;
+  max-width: 500px;
+  width: 90%;
+  text-align: center;
+  animation: pop 0.3s ease;
+}
+
+.modal-content h2 {
+  margin-bottom: 10px;
+}
+
+.modal-content p {
+  line-height: 1.6;
+  color: #444;
+}
+
+/* Close button */
+.close {
+  position: absolute;
+  top: 18px;
+  right: 22px;
+  font-size: 24px;
+  cursor: pointer;
+}
+
+/* Animation */
+@keyframes pop {
+  from {
+    transform: scale(0.8);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
